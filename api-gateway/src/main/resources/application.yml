@@ -183,3 +183,12 @@ resilience4j:
         wait-duration-in-open-state: 10s
         permitted-number-of-calls-in-half-open-state: 3
         automatic-transition-from-open-to-half-open-enabled: true
+  # The default TimeLimiter in Resilience4j is 1s, so I am changing this configuration.
+  timelimiter:
+    instances:
+      orderServiceCircuitBreaker:
+        timeout-duration: 4500ms
+        cancel-running-future: false
+      inventoryServiceCircuitBreaker:
+        timeout-duration: 2500ms
+        cancel-running-future: false
